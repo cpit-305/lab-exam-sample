@@ -1,0 +1,5 @@
+2026-01-09 10:15:00,INFO,Server started successfully
+2026-01-09 10:16:05,WARN,High memory usage detected
+2026-01-09 10:17:42,ERROR,Disk failure on /dev/sda1
+2026-01-09 10:18:03,info,Scheduled backup completed
+2026-01-09 10:19:51,ERROR,Connection timeout, retrying in 5s

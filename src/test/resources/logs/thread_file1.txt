@@ -1,0 +1,4 @@
+2026-01-09 09:00:00,INFO,Service A started
+2026-01-09 09:00:05,INFO,Health check passed
+2026-01-09 09:00:10,WARN,Slow response from downstream
+2026-01-09 09:00:15,ERROR,Request failed

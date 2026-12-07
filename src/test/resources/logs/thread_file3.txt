@@ -1,0 +1,5 @@
+2026-01-09 09:10:00,INFO,Service C started
+2026-01-09 09:10:08,INFO,Scheduled job finished
+2026-01-09 09:10:16,INFO,Metrics exported
+2026-01-09 09:10:24,WARN,Disk usage above 80%
+not-a-timestamp,ERROR,This line must be skipped

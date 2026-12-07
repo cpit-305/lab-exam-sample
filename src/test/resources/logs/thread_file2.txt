@@ -1,0 +1,5 @@
+2026-01-09 09:05:00,INFO,Service B started
+2026-01-09 09:05:12,ERROR,Database connection lost
+2026-01-09 09:05:20,ERROR,Retry failed
+2026-01-09 09:05:30,WARN,Cache miss rate elevated
+2026-01-09 09:05:45,WARN,Queue backlog growing

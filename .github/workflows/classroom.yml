@@ -1,0 +1,89 @@
+name: GitHub Classroom Autograding
+
+on:
+  - push
+  - workflow_dispatch
+  - repository_dispatch
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Warm up Maven dependencies
+        run: mvn -q -DskipTests dependency:go-offline
+
+      # ---- Task 1: Exception Handling (2 marks) ----
+      - name: Task 1 - Exception Handling
+        id: task-1-exception-handling
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "Task 1 - Exception Handling"
+          command: mvn -q -Dtest=Task1ExceptionHandlingTest test
+          timeout: 5
+          max-score: 2
+
+      # ---- Task 2: File I/O (2 marks) ----
+      - name: Task 2 - File I/O
+        id: task-2-file-io
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "Task 2 - File I/O"
+          command: mvn -q -Dtest=Task2FileIOTest test
+          timeout: 5
+          max-score: 2
+
+      # ---- Task 3a: Multithreading - thread-safe counter (1 mark) ----
+      - name: Task 3a - SeverityCounter Thread Safety
+        id: task-3a-severitycounter
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "Task 3a - SeverityCounter Thread Safety"
+          command: mvn -q -Dtest=Task3aSeverityCounterTest test
+          timeout: 5
+          max-score: 1
+
+      # ---- Task 3b: Multithreading - concurrent file processing (2 marks) ----
+      - name: Task 3b - LogProcessor Threading
+        id: task-3b-logprocessor
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "Task 3b - LogProcessor Threading"
+          command: mvn -q -Dtest=Task3bLogProcessorTest test
+          timeout: 5
+          max-score: 2
+
+      # ---- Task 4: JDBC (3 marks) ----
+      - name: Task 4 - JDBC
+        id: task-4-jdbc
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "Task 4 - JDBC"
+          command: mvn -q -Dtest=Task4JDBCTest test
+          timeout: 5
+          max-score: 3
+
+      - name: Autograding Reporter
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          TASK-1-EXCEPTION-HANDLING_RESULTS: "${{steps.task-1-exception-handling.outputs.result}}"
+          TASK-2-FILE-IO_RESULTS: "${{steps.task-2-file-io.outputs.result}}"
+          TASK-3A-SEVERITYCOUNTER_RESULTS: "${{steps.task-3a-severitycounter.outputs.result}}"
+          TASK-3B-LOGPROCESSOR_RESULTS: "${{steps.task-3b-logprocessor.outputs.result}}"
+          TASK-4-JDBC_RESULTS: "${{steps.task-4-jdbc.outputs.result}}"
+        with:
+          runners: task-1-exception-handling,task-2-file-io,task-3a-severitycounter,task-3b-logprocessor,task-4-jdbc

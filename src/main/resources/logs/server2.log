@@ -1,0 +1,4 @@
+2026-01-09 08:05:00,INFO,Server2 boot sequence complete
+2026-01-09 08:05:14,INFO,Cache warmed up
+2026-01-09 08:05:40,ERROR,Out of memory in worker pool
+corrupted entry without a valid format

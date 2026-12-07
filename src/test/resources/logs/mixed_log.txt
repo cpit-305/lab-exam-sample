@@ -1,0 +1,7 @@
+2026-01-09 10:15:00,INFO,Server started successfully
+this line is not a valid log entry
+2026-01-09 10:16:05,WARN,High memory usage detected
+2026-01-09 10:17:42,CRITICAL,Unsupported severity level
+2026-01-09 10:18:03,ERROR,Disk failure on /dev/sda1
+not-a-timestamp,INFO,Bad timestamp field
+2026-01-09 10:19:51,INFO,Scheduled backup completed
